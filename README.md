@@ -33,4 +33,21 @@ COMMAND_START=["/"]
 
 ## 测试
 
-安装项目依赖及 `nonebot2[fastapi]`、`aiosqlite`，在仓库根目录运行 `python -m unittest discover -s tests`。测试使用内存 SQLite，不连接生产库。
+在仓库根目录执行以下命令。测试使用内存 SQLite，不连接生产库。
+
+~~~bash
+uv sync --locked --python 3.13
+uv run ruff check .
+uv run ruff format --check .
+uv run pyright
+uv run python -m unittest discover -s tests -v
+uv build --no-sources
+~~~
+
+## CI 与发布
+
+推送到 main、向 main 提交 PR 或发布 GitHub Release 时，GitHub Actions 会执行上述检查并上传 distributions 构建产物。预发布版本只构建，不上传 PyPI。
+
+首次发布前，在 PyPI 创建 API Token，优先限制到本项目。在 GitHub 仓库的 Settings → Secrets and variables → Actions → New repository secret 中添加 `PYPI_API_TOKEN`，值为包含 `pypi-` 前缀的完整令牌。令牌仅传给正式发布步骤。
+
+发布时先更新项目版本，执行 uv lock 并提交变更，再发布与版本号一致的正式 Release（如 v0.1.0 或 0.1.0）。版本不符时停止发布。

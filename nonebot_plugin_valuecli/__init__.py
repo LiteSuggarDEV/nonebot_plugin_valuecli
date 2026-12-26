@@ -138,7 +138,7 @@ async def handle_money(event: Event, result: Arparma):
         reply = "账户已冻结。"
     except TransactionException:
         reply = "交易被拒绝，请检查账户余额。"
-    except Exception:
+    except Exception:  # noqa: BLE001 - 在命令边界记录异常，不向聊天窗口暴露内部信息
         logger.exception("ValueCLI 操作异常")
         reply = "操作异常，请核对余额和流水后再重试。"
     await money.finish(reply)
