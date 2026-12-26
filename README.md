@@ -4,7 +4,7 @@
 
 ## 安装与配置
 
-使用 Python 3.13+，在 Bot 环境中执行 `pip install ./nonebot_plugin_valuecli`（从仓库上级目录执行），并在 NoneBot 插件列表中添加 `nonebot_plugin_valuecli`。Value 和 Alconna 会自动加载。按 nonebot-plugin-orm 的说明配置数据库、安装对应异步驱动并执行迁移（已有库先备份）。
+使用 Python `>=3.10, <3.15`，在 Bot 环境中执行 `pip install ./nonebot_plugin_valuecli`（从仓库上级目录执行），并在 NoneBot 插件列表中添加 `nonebot_plugin_valuecli`。Value 和 Alconna 会自动加载。按 nonebot-plugin-orm 的说明配置数据库、安装对应异步驱动并执行迁移（已有库先备份）。
 
 在 Bot 的环境配置中填写超级管理员用户 ID，例如：
 
@@ -36,7 +36,7 @@ COMMAND_START=["/"]
 在仓库根目录执行以下命令。测试使用内存 SQLite，不连接生产库。
 
 ~~~bash
-uv sync --locked --python 3.13
+uv sync --locked --python 3.12
 uv run ruff check .
 uv run ruff format --check .
 uv run pyright
@@ -50,4 +50,4 @@ uv build --no-sources
 
 首次发布前，在 PyPI 创建 API Token，优先限制到本项目。在 GitHub 仓库的 Settings → Secrets and variables → Actions → New repository secret 中添加 `PYPI_API_TOKEN`，值为包含 `pypi-` 前缀的完整令牌。令牌仅传给正式发布步骤。
 
-发布时先更新项目版本，执行 uv lock 并提交变更，再发布与版本号一致的正式 Release（如 v0.1.0 或 0.1.0）。版本不符时停止发布。
+发布时先更新项目版本，执行 uv lock 并提交变更，再发布与版本号一致的正式 Release（如 v0.1.1.post1 或 0.1.1.post1）。版本不符时停止发布。

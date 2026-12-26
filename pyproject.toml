@@ -1,9 +1,9 @@
 [project]
 name = "nonebot-plugin-valuecli"
-version = "0.1.0"
+version = "0.1.1.post1"
 description = "Manager for plugin-EconomyValue"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.10, <3.15"
 dependencies = [
     "nonebot-plugin-alconna>=0.59.1",
     "nonebot-plugin-value>=1.0.0,<2",
